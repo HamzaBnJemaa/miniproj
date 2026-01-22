@@ -1,11 +1,12 @@
-import Main from "./templates/Main"; /////// importing the main layout from here
-import Home from "./pages/Home"; ///////// importing the home page from here
+import Main from "./templates/Main";
+import Home from "./pages/Home";
 
 function App() {
   return (
-  <Main>
-    <Home />  /////////// showing the home page here
-   </Main> /////////////// showing the main layout here 
+    <Main>
+      <Home />
+    </Main>
   );
 }
+
 export default App;

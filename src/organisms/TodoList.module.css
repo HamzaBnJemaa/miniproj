@@ -1,0 +1,47 @@
+.todoList {
+  background: rgb(220, 220, 220);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.listTitle {
+  font-size: 20px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.emptyMessage {
+  color: #a0a0a0;
+  font-size: 16px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.tasksList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.taskItem {
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border-left: 4px solid #667eea;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.taskItem:hover {
+  background: #f0f2f9;
+  padding-left: 20px;
+}
+
+.taskItem:last-child {
+  margin-bottom: 0;
+}

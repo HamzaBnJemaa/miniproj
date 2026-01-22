@@ -1,14 +1,21 @@
 import React from 'react'
-import Input  from '../atoms/Input' //////////we imported the input from her location as we will use it from her location folder and path
-import label from '../atoms/Label' ///////////// same here
-import Button from '../atoms/Button' ///////// same here
+import styles from './TaskInput.module.css'
+import Input from '../atoms/Input'
+import label from '../atoms/Label'
+import Button from '../atoms/Button'
 
-const TaskInput = ({value , onChange , onAdd}) => { ////////// creating new function 
+const TaskInput = ({value, onChange, onAdd}) => {
   return (
-    <div>
-        <input value = {value} onChange ={onChange}/> ///////// calling the input here to use it w value added
-        <button text = "Add Task" onClick = {onAdd}/>  //////////// calling the button here 
+    <div className={styles.taskInput}>
+      <input 
+        className={styles.inputField}
+        value={value} 
+        onChange={onChange}
+        placeholder="Add a new task..."
+      />
+      <Button text="Add Task" onClick={onAdd} />
     </div>
   );
 }
-export default TaskInput //////////// now exporting it here & so on
+
+export default TaskInput

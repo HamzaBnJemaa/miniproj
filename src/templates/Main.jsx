@@ -1,8 +1,9 @@
-function Main({children}) { ///// main layout function here w children as props
+import styles from './MainLayout.module.css'; 
+function Main({children}) { 
 return (
 <div>
 <h1>Match Day Tasks</h1>
-{children} /////// we called it the children here to use it in the main layout
+{children} 
     </div>
   );
 }

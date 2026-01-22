@@ -1,13 +1,24 @@
-function TodoList({tasks}) { ////////// the todolist function here w tasks as props
-if (tasks.length === 0) { ///////// if we dont have no tasks here so return this 
- return <p>no tasks yet .. </p>; //////// the text to be shown when no tasks
+import styles from './TodoList.module.css'
+
+function TodoList({tasks}) {
+  if (tasks.length === 0) {
+    return (
+      <div className={styles.todoList}>
+        <p className={styles.emptyMessage}>No tasks yet. Add one to get started! 🚀</p>
+      </div>
+    )
   }
+
   return (
-    <ul>
-      {tasks.map((task, index) => ( //////// searching through tasks using map function
-        <li key={index}>{task}</li> 
-      ))}
-    </ul>
+    <div className={styles.todoList}>
+      <h2 className={styles.listTitle}>Your Tasks</h2>
+      <ul className={styles.tasksList}>
+        {tasks.map((task, index) => (
+          <li key={index} className={styles.taskItem}>{task}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
-export default TodoList; //////// exporting the todolist function here
+
+export default TodoList

@@ -1,35 +1,40 @@
 import { useState, useEffect } from "react";
-import TaskInput from "../molecules/TaskInput"; //////////// importing the taskinput from here
-import TodoList from "../organisms/TodoList"; /////////// importing the todolist from here
+import TaskInput from "../molecules/TaskInput";
+import TodoList from "../organisms/TodoList";
 
 function Home() {
-  const [tasks, setTasks] = useState([]); ///////// creating state for tasks
-  const [input, setInput] = useState("");   ///////// creating state for input too
-  const [loading, setLoading] = useState(true); /////// same here for loading
+  const [tasks, setTasks] = useState([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  // useEffect → lifecycle (componentDidMount)
-  useEffect(() => { /////// using useeffect here
- setTimeout(() => {
-  
-    setTasks(["prepare ", "warm up"]); {/*already taks set */}  
+  useEffect(() => {
+    setTimeout(() => {
+      setTasks(["Prepare presentation", "Warm up exercise"]);
       setLoading(false);
-    },2000); /////  loading delay 2 secs
+    }, 2000);
   }, []);
-  function addTask(){
-    setTasks([...tasks, input]);
-    setInput("");
+
+  function addTask() {
+    if (input.trim() !== "") {
+      setTasks([...tasks, input]);
+      setInput("");
+    }
   }
-  if(loading) {
-    return <p>Loading match...</p>; {/* loading text when loading is true*/} 
+
+  if (loading) {
+    return <p style={{textAlign: 'center', fontSize: '18px', color: '#667eea', marginTop: '40px'}}>Loading your tasks...</p>;
   }
+
   return (
     <>
       <TaskInput 
         value={input}
-        onChange={(e) => setInput(e.target.value)} /////////// calling the input
-        onAdd={addTask} />
-      <TodoList tasks={tasks} />  
+        onChange={(e) => setInput(e.target.value)}
+        onAdd={addTask}
+      />
+      <TodoList tasks={tasks} />
     </>
   );
 }
+
 export default Home;
