@@ -1,21 +1,50 @@
-import React from 'react'
-import styles from './TaskInput.module.css'
-import Input from '../atoms/Input'
-import label from '../atoms/Label'
-import Button from '../atoms/Button'
+import { useState, useContext } from "react";
+import { TodoContext } from "../context/TodoContext";
 
-const TaskInput = ({value, onChange, onAdd}) => {
+function TaskInput() {
+  const [text, setText] = useState("");
+  const { addTodo } = useContext(TodoContext);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    addTodo(text);
+    setText("");
+  };
   return (
-    <div className={styles.taskInput}>
-      <input 
-        className={styles.inputField}
-        value={value} 
-        onChange={onChange}
+    <form onSubmit={handleSubmit} style={{ 
+      display:'flex', 
+      gap: '2cm',
+      marginBottom:'1cm'
+    }}>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
         placeholder="Add a new task..."
+        style={{
+          flex: 1,
+          padding: '0.6rem',
+          border: '1px solid #ddd',
+          borderRadius: '4px',
+          fontSize: '1rem'
+        }}
       />
-      <Button text="Add Task" onClick={onAdd} />
-    </div>
+      <button
+        type="submit"
+        style={{
+          padding: '0 1.2rem',
+          backgroundColor: '#006386ff',
+          color: 'white',
+          border: 'none',
+          borderRadius: '4px',
+          cursor: 'pointer',
+          fontSize: '1rem'
+        }}
+      >
+        Add
+      </button>
+    </form>
   );
 }
 
-export default TaskInput
+export default TaskInput;

@@ -1,47 +1,206 @@
-.todoList {
-  background: rgb(220, 220, 220);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--light);
+  margin: 0;
 }
 
-.listTitle {
-  font-size: 20px;
-  font-family: 'Times New Roman', Times, serif;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 20px;
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.stats {
+  font-size: 0.875rem;
+  color: var(--gray-300);
+  margin: 0;
 }
 
 .emptyMessage {
-  color: #a0a0a0;
-  font-size: 16px;
+  color: var(--gray-400);
   text-align: center;
-  padding: 40px 20px;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+  border: 1px dashed var(--gray-700);
+  border-radius: var(--border-radius);
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .tasksList {
   list-style: none;
-  margin: 0;
+  margin: 0 0 1.5rem;
   padding: 0;
+  display: grid;
+  gap: 0.75rem;
 }
-
 .taskItem {
-  padding: 14px 16px;
-  background: #f8f9fa;
-  border-left: 4px solid #667eea;
-  margin-bottom: 10px;
-  border-radius: 6px;
-  font-size: 15px;
-  color: #333;
-  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--primary);
+  border-radius: calc(var(--border-radius) - 2px);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
 
 .taskItem:hover {
-  background: #f0f2f9;
-  padding-left: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
 }
 
-.taskItem:last-child {
-  margin-bottom: 0;
+.taskItem.completed {
+  opacity: 0.7;
+  border-left-color: var(--gray-700);
+}
+
+.taskCheckbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--primary);
+  border-radius: 4px;
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  appearance: none;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.taskCheckbox:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.taskCheckbox:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 0.75rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.taskText {
+  flex: 1;
+  margin: 0;
+  color: var(--light);
+  transition: all 0.2s ease;
+}
+
+.taskItem.completed .taskText {
+  text-decoration: line-through;
+  color: var(--gray-400);
+}
+
+.taskDate {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-left: 0.5rem;
+  white-space: nowrap;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pageInfo {
+  font-size: 0.875rem;
+  color: var(--gray-400);
+}
+
+.pageButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pageButton {
+  min-width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--light);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  padding: 0 0.5rem;
+}
+
+.pageButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--primary);
+}
+
+.pageButton.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments for the moble & tab view */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  .tasksList {
+    gap: 0.5rem;
+  }
+  
+  .taskItem {
+    padding: 0.75rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .taskCheckbox {
+    margin-bottom: 0.5rem;
+  }
+  .taskDate {
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+  .pagination {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  .pageButtons {
+    justify-content: center;
+  }
 }

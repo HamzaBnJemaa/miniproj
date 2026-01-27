@@ -7,7 +7,6 @@
   transition: all 0.3s ease;
   background-color: #f8f9fa;
 }
-
 .input:focus {
   outline: none;
   border-color: #667eea;

@@ -1,40 +1,30 @@
-import { useState, useEffect } from "react";
+import React from 'react';
 import TaskInput from "../molecules/TaskInput";
 import TodoList from "../organisms/TodoList";
+import Main from "../templates/Main";
 
 function Home() {
-  const [tasks, setTasks] = useState([]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setTimeout(() => {
-      setTasks(["Prepare presentation", "Warm up exercise"]);
-      setLoading(false);
-    }, 2000);
-  }, []);
-
-  function addTask() {
-    if (input.trim() !== "") {
-      setTasks([...tasks, input]);
-      setInput("");
-    }
-  }
-
-  if (loading) {
-    return <p style={{textAlign: 'center', fontSize: '18px', color: '#667eea', marginTop: '40px'}}>Loading your tasks...</p>;
-  }
-
   return (
-    <>
-      <TaskInput 
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        onAdd={addTask}
-      />
-      <TodoList tasks={tasks} />
-    </>
+    <Main>
+      <div style={{
+        width: '100%',
+        maxWidth: '600px',
+        margin: '2rem auto',
+        padding: '1.5rem',
+        backgroundColor: 'white',
+        borderRadius: '8px',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
+      }}>
+        <h1 style={{
+          textAlign: 'center',
+          color: '#2c3e50',
+          marginBottom: '1.5rem',
+          fontSize: '1.8rem'
+        }}>Hamza's Todo App</h1>
+        <TaskInput />
+        <TodoList />
+      </div>
+    </Main>
   );
 }
-
 export default Home;

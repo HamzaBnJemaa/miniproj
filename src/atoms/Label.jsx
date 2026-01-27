@@ -1,4 +1,4 @@
-function Label ({text}){   
-    return <label >{text}</label>;
+function Label({ text }) {
+  return <label>{text}</label>;
 }
- export default Label;
+export default Label;

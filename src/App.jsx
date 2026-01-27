@@ -1,11 +1,10 @@
-import Main from "./templates/Main";
 import Home from "./pages/Home";
-
+import { TodoProvider } from "./context/TodoContext";
 function App() {
   return (
-    <Main>
+    <TodoProvider>
       <Home />
-    </Main>
+    </TodoProvider>
   );
 }
 
