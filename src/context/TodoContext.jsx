@@ -3,9 +3,13 @@ import React, { createContext, useState } from 'react';
 
 function TodoProvider({ children }) {
    const [todos, setTodos] = useState([
-    { id: 1, text: 'Learn React', completed: false },
-    { id: 2, text: 'Build Todo App', completed: false },
-    { id: 3, text: 'Master Components', completed: true },
+    { id: 1, text: 'Learn JS', completed: false },
+    { id: 2, text: 'Learn REACT JS', completed: false },
+    { id: 3, text: 'Learn CSS', completed: true },
+    { id: 4, text: 'Learn project structure', completed: false },
+    { id: 5, text: 'Learn State Management', completed: true },
+    {id : 6, text: 'go play football', completed: false },
+    {id : 7, text: 'go touch some grass', completed: false },
   ]);
   const addTodo = (text) => {
     const newTodo = {
